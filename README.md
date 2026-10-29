@@ -2,7 +2,7 @@
 
 This repository holds the per-question outputs, the prompts and the
 experiment code behind the paper *Typed Decision Models for Schema Linking in
-Text-to-SQL: A Zero-Shot Benchmark*. Every number in the paper is computed from
+Text-to-SQL: A Zero-Shot Evaluation*. Every number in the paper is computed from
 the outputs in `runs/`.
 
 ```
