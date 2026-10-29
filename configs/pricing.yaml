@@ -1,0 +1,62 @@
+# Model prices, in USD per 1M tokens — only the models this branch calls.
+# Each was read on the date and page in its `notes`; the OpenRouter ones are the
+# endpoint of the provider each request pins.
+
+models:
+  jev-1.13.0:
+    input_per_1m_usd: 0.042
+    output_per_1m_usd: 0.0
+    cached_input_per_1m_usd: 0.0
+    notes: "docs.typesafe.ai/models, 2026-10-12; no cached-input price listed"
+  openai/gpt-6-luna-decisions:
+    input_per_1m_usd: 0.10
+    output_per_1m_usd: 0.0
+    cached_input_per_1m_usd: 0.0
+    notes: "openrouter.ai/api/v1/models/openai/gpt-6-luna-decisions/endpoints, provider OpenAI, 2026-10-12; input only"
+  openai/gpt-6-luna:
+    input_per_1m_usd: 0.10
+    output_per_1m_usd: 0.50
+    cached_input_per_1m_usd: 0.01
+    notes: "openrouter.ai/api/v1/models/openai/gpt-6-luna/endpoints, provider OpenAI, 2026-10-12; prompts of 272K+ input tokens cost 0.20 in, 0.75 out"
+  cloudflare/clef:
+    input_per_1m_usd: 0.24
+    output_per_1m_usd: 0.0
+    cached_input_per_1m_usd: 0.0
+    notes: "openrouter.ai/api/v1/models/cloudflare/clef/endpoints, provider Cloudflare, 2026-10-12; input only"
+  cloudflare/clef-flash:
+    input_per_1m_usd: 0.038
+    output_per_1m_usd: 0.0
+    cached_input_per_1m_usd: 0.0
+    notes: "openrouter.ai/api/v1/models/cloudflare/clef-flash/endpoints, provider Cloudflare, 2026-10-12; input only"
+  qwen/qwen3.8-27b:
+    input_per_1m_usd: 0.45
+    output_per_1m_usd: 3.20
+    cached_input_per_1m_usd: 0.05
+    notes: "openrouter.ai/api/v1/models/qwen/qwen3.8-27b/endpoints, provider Cloudflare, 2026-10-12"
+  qwen/qwen3.5-9b:
+    input_per_1m_usd: 0.10
+    output_per_1m_usd: 0.15
+    cached_input_per_1m_usd: 0.10
+    notes: "openrouter.ai/api/v1/models/qwen/qwen3.5-9b/endpoints, provider DeepInfra bf16, 2026-10-12; no cached price listed"
+  google/gemini-embedding-2:
+    input_per_1m_usd: 0.20
+    output_per_1m_usd: 0.0
+    cached_input_per_1m_usd: 0.0
+    notes: "openrouter.ai/api/v1/models/google/gemini-embedding-2/endpoints, provider Google AI Studio, 2026-10-12"
+  qwen/qwen3-embedding-8b:
+    input_per_1m_usd: 0.01
+    output_per_1m_usd: 0.0
+    cached_input_per_1m_usd: 0.0
+    notes: "openrouter.ai/api/v1/models/qwen/qwen3-embedding-8b/endpoints, provider DeepInfra, 2026-10-12"
+  qwen/qwen3-reranker-8b:
+    input_per_1m_usd: 0.20
+    output_per_1m_usd: 0.0
+    cached_input_per_1m_usd: 0.0
+    notes: "OpenRouter, provider Fireworks, 2026-10-12: billed US$ 3.62e-05 for 181 tokens; no price on its page"
+  # Billed per search, not per token (US$ 2.50 per 1K searches, cohere.com/pricing,
+  # 2026-10-12): retrieval_linking records OpenRouter's billed cost as each call's.
+  cohere/rerank-4-pro:
+    input_per_1m_usd: 0.0
+    output_per_1m_usd: 0.0
+    cached_input_per_1m_usd: 0.0
+    notes: "billed per search; see the comment above"

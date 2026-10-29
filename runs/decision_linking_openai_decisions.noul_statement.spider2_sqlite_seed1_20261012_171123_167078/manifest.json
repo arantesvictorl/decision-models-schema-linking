@@ -1,0 +1,155 @@
+{
+  "run_id": "decision_linking_openai_decisions.noul_statement.spider2_sqlite_seed1_20261012_171123_167078",
+  "experiment_id": "decision-models-for-schema-linking",
+  "strategy": "decision_linking",
+  "condition": "openai_decisions.noul_statement.spider2_sqlite",
+  "seed": 1,
+  "description": "",
+  "experiment_config": {
+    "experiment_id": "decision-models-for-schema-linking",
+    "strategy": "decision_linking",
+    "description": "",
+    "condition": "openai_decisions.noul_statement.spider2_sqlite",
+    "seed": 1,
+    "factors": {
+      "model": "openai_decisions",
+      "wording": "noul_statement",
+      "source": "spider2_sqlite"
+    },
+    "phase": "main",
+    "n_tasks": 10,
+    "inputs": {
+      "questions": "data/spider2_sqlite/questions.jsonl",
+      "tables": "data/spider2_sqlite/tables.jsonl"
+    },
+    "prompt": {
+      "files": [
+        "configs/prompts/noul_statement.txt"
+      ],
+      "extra_instructions": null
+    },
+    "model": {
+      "id": "openai/gpt-6-luna-decisions",
+      "temperature": null,
+      "max_output_tokens": null,
+      "params": {
+        "provider": {
+          "order": [
+            "openai"
+          ],
+          "allow_fallbacks": false
+        }
+      }
+    },
+    "params": {
+      "split": "tuning",
+      "readout": "noul"
+    },
+    "concurrency": 8
+  },
+  "experiment_config_hash": "7321d12c6f32",
+  "environment": {
+    "git_sha": "328e37208de7536a0521a95a8d0228b01bb30783",
+    "git_branch": "decision-models-for-schema-linking",
+    "git_dirty": true,
+    "python": "3.12.12",
+    "platform": "macOS-26.6.1-arm64-arm-64bit",
+    "packages": {
+      "pyyaml": "6.0.3",
+      "typer": "0.27.2",
+      "rich": "15.0.0",
+      "pydantic": "2.13.5"
+    }
+  },
+  "inputs": {
+    "questions": {
+      "path": "data/spider2_sqlite/questions.jsonl",
+      "sha256": "3be42a9d52c48242c1d3cc80b7f7adbef12d9dae4456cd5aa40060238b243dc0",
+      "bytes": 129023
+    },
+    "tables": {
+      "path": "data/spider2_sqlite/tables.jsonl",
+      "sha256": "c8f311f9305497a82db209f139e54654a34a5cc254612002c8844209f212c7fd",
+      "bytes": 187124
+    }
+  },
+  "pricing": {
+    "loaded_from": "configs/pricing.yaml",
+    "loaded_at": "2026-10-12T17:11:23.715376+00:00",
+    "currency": "USD",
+    "models": {
+      "cloudflare/clef": {
+        "input_per_1m_usd": 0.24,
+        "output_per_1m_usd": 0.0,
+        "cached_input_per_1m_usd": 0.0,
+        "notes": "openrouter.ai/api/v1/models/cloudflare/clef/endpoints, provider Cloudflare, 2026-10-12; input only"
+      },
+      "cloudflare/clef-flash": {
+        "input_per_1m_usd": 0.038,
+        "output_per_1m_usd": 0.0,
+        "cached_input_per_1m_usd": 0.0,
+        "notes": "openrouter.ai/api/v1/models/cloudflare/clef-flash/endpoints, provider Cloudflare, 2026-10-12; input only"
+      },
+      "google/gemini-embedding-2": {
+        "input_per_1m_usd": 0.2,
+        "output_per_1m_usd": 0.0,
+        "cached_input_per_1m_usd": 0.0,
+        "notes": "openrouter.ai/api/v1/models/google/gemini-embedding-2/endpoints, provider Google AI Studio, 2026-10-12"
+      },
+      "jev-1.13.0": {
+        "input_per_1m_usd": 0.042,
+        "output_per_1m_usd": 0.0,
+        "cached_input_per_1m_usd": 0.0,
+        "notes": "docs.typesafe.ai/models, 2026-10-12; no cached-input price listed"
+      },
+      "openai/gpt-6-luna": {
+        "input_per_1m_usd": 0.1,
+        "output_per_1m_usd": 0.5,
+        "cached_input_per_1m_usd": 0.01,
+        "notes": "openrouter.ai/api/v1/models/openai/gpt-6-luna/endpoints, provider OpenAI, 2026-10-12; prompts of 272K+ input tokens cost 0.20 in, 0.75 out"
+      },
+      "openai/gpt-6-luna-decisions": {
+        "input_per_1m_usd": 0.1,
+        "output_per_1m_usd": 0.0,
+        "cached_input_per_1m_usd": 0.0,
+        "notes": "openrouter.ai/api/v1/models/openai/gpt-6-luna-decisions/endpoints, provider OpenAI, 2026-10-12; input only"
+      },
+      "qwen/qwen3-embedding-8b": {
+        "input_per_1m_usd": 0.01,
+        "output_per_1m_usd": 0.0,
+        "cached_input_per_1m_usd": 0.0,
+        "notes": "openrouter.ai/api/v1/models/qwen/qwen3-embedding-8b/endpoints, provider DeepInfra, 2026-10-12"
+      },
+      "qwen/qwen3.5-9b": {
+        "input_per_1m_usd": 0.1,
+        "output_per_1m_usd": 0.15,
+        "cached_input_per_1m_usd": 0.1,
+        "notes": "openrouter.ai/api/v1/models/qwen/qwen3.5-9b/endpoints, provider DeepInfra bf16, 2026-10-12; no cached price listed"
+      },
+      "qwen/qwen3.8-27b": {
+        "input_per_1m_usd": 0.45,
+        "output_per_1m_usd": 3.2,
+        "cached_input_per_1m_usd": 0.05,
+        "notes": "openrouter.ai/api/v1/models/qwen/qwen3.8-27b/endpoints, provider Cloudflare, 2026-10-12"
+      }
+    },
+    "unknown_models": []
+  },
+  "extras": {},
+  "started_at": "2026-10-12T17:11:23.713960+00:00",
+  "completed_at": "2026-10-12T17:11:37.024605+00:00",
+  "status": "completed",
+  "n_tasks": 10,
+  "n_processed": 10,
+  "n_succeeded": 10,
+  "n_failed": 0,
+  "segments": [
+    {
+      "started_at": "2026-10-12T17:11:23.715697+00:00",
+      "completed_at": "2026-10-12T17:11:37.024605+00:00",
+      "status": "completed",
+      "n_processed": 10,
+      "error": null
+    }
+  ]
+}

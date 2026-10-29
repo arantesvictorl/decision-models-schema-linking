@@ -1,0 +1,1 @@
+Which of the tables in the state is needed to write the SQL query that answers the question?

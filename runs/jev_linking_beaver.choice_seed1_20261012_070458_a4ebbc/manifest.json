@@ -1,0 +1,99 @@
+{
+  "run_id": "jev_linking_beaver.choice_seed1_20261012_070458_a4ebbc",
+  "experiment_id": "decision-models-for-schema-linking",
+  "strategy": "jev_linking",
+  "condition": "beaver.choice",
+  "seed": 1,
+  "description": "",
+  "experiment_config": {
+    "experiment_id": "decision-models-for-schema-linking",
+    "strategy": "jev_linking",
+    "description": "",
+    "condition": "beaver.choice",
+    "seed": 1,
+    "factors": {
+      "source": "beaver",
+      "readout": "choice"
+    },
+    "phase": "pilot",
+    "n_tasks": 10,
+    "inputs": {
+      "questions": "data/beaver/questions.jsonl",
+      "tables": "data/beaver/tables.jsonl"
+    },
+    "prompt": {
+      "files": [
+        "configs/prompts/jev_choice.txt"
+      ],
+      "extra_instructions": null
+    },
+    "model": {
+      "id": "jev-1.13.0",
+      "temperature": null,
+      "max_output_tokens": null,
+      "params": {}
+    },
+    "params": {
+      "split": "tuning",
+      "readout": "choice"
+    },
+    "concurrency": 8
+  },
+  "experiment_config_hash": "e7df8ab9a665",
+  "environment": {
+    "git_sha": "71de5df508dcceaec31e12784dadd3edd9a6164d",
+    "git_branch": "decision-models-for-schema-linking",
+    "git_dirty": true,
+    "python": "3.12.12",
+    "platform": "macOS-26.6.1-arm64-arm-64bit",
+    "packages": {
+      "pyyaml": "6.0.3",
+      "typer": "0.27.2",
+      "rich": "15.0.0",
+      "pydantic": "2.13.5"
+    }
+  },
+  "inputs": {
+    "questions": {
+      "path": "data/beaver/questions.jsonl",
+      "sha256": "a21fe32100ff18fdd7c29f37c66f12148c0df3f07f8ca0a95cb9f98c5e4a44b6",
+      "bytes": 325717
+    },
+    "tables": {
+      "path": "data/beaver/tables.jsonl",
+      "sha256": "5756cfdc215da10be34beebfeb0f0c3228b965990f48f2ab758463d6e649bde1",
+      "bytes": 80333
+    }
+  },
+  "pricing": {
+    "loaded_from": "configs/pricing.yaml",
+    "loaded_at": "2026-10-12T07:04:58.737170+00:00",
+    "currency": "USD",
+    "models": {
+      "jev-1.13.0": {
+        "input_per_1m_usd": 0.042,
+        "output_per_1m_usd": 0.0,
+        "cached_input_per_1m_usd": 0.0,
+        "notes": "docs.typesafe.ai/models, 2026-10-12; no cached-input price listed"
+      }
+    },
+    "unknown_models": []
+  },
+  "extras": {},
+  "started_at": "2026-10-12T07:04:58.736583+00:00",
+  "completed_at": "2026-10-12T07:04:59.829355+00:00",
+  "status": "completed",
+  "n_tasks": 10,
+  "n_processed": 10,
+  "n_succeeded": 10,
+  "n_failed": 0,
+  "segments": [
+    {
+      "started_at": "2026-10-12T07:04:58.738436+00:00",
+      "completed_at": "2026-10-12T07:04:59.829355+00:00",
+      "status": "completed",
+      "n_processed": 10,
+      "error": null
+    }
+  ]
+}

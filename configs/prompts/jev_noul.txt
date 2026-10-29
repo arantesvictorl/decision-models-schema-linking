@@ -1,0 +1,1 @@
+Is the table in the state needed to write the SQL query that answers the question?

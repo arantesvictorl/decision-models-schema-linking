@@ -1,0 +1,15 @@
+# BIRD — the dev split, pooled into one 75-table catalog
+
+- **What it is:** a cross-domain Text-to-SQL benchmark over large, dirty databases, with external-knowledge evidence per question.
+- **Size:** dev 1 534 questions over 11 databases, 75 tables (`dev_tables.json`); by database: california_schools 89, financial 106, toxicology 145, card_games 191, codebase_community 186, superhero 129, formula_1 174, european_football_2 129, thrombosis_prediction 163, student_club 158, debit_card_specializing 64; simple 925 / moderate 464 / challenging 145 (counted in `dev.json` of `dev_20240627`, 2026-10-12).
+- **License:** CC BY-SA 4.0 since 2024-04-27 (https://bird-bench.github.io/); not gated.
+- **How to obtain:** the official dev package, https://bird-bench.oss-cn-beijing.aliyuncs.com/dev.zip (346 207 293 B, `Last-Modified` 2024-06-29, ETag `04B4AF221C9186361F09B16ABFD917EC`, read 2026-10-12). It holds `dev_20240627/` with `dev.json`, `dev_tables.json` (Spider format, with keys), `dev.sql`, `dev_tied_append.json` and a nested `dev_databases.zip` (`dev_databases/<db>/<db>.sqlite` + `database_description/` CSVs, ~1.49 GB unpacked).
+- **Known issues:**
+  - two revisions: `dev_20240627` (the official zip, the default here) and `birdsql/bird_sql_dev_20251106` on Hugging Face (sha `3c11fb1`), which keeps the 1 534 `question_id`s but changes 182 questions, 378 evidences and 451 SQLs — about 138 gold table sets by a rough FROM/JOIN count; the revision used must be recorded;
+  - no gold-table field: the gold tables come from parsing `SQL`;
+  - annotation errors: 52.8% of Mini-Dev judged erroneous (Jin et al., 2026, abstract);
+  - small databases (~7 tables), so per-database table linking saturates; here the 11 schemas are pooled;
+  - public since 2023: contamination of the models is possible, not measured.
+- **Where it lives:** `data/bird/raw/dev.zip` (sha256 `cdd6d19faeb45a23970b98d3ef6c40a87987c95459c2cf12076897a60cf5a630`), fetched 2026-10-12 with `curl -sSfL -o data/bird/raw/dev.zip https://bird-bench.oss-cn-beijing.aliyuncs.com/dev.zip`, unpacked in place (`unzip dev.zip`, then `unzip dev_databases.zip` inside `dev_20240627/`); prepared files `data/bird/tables.jsonl`, `data/bird/questions.jsonl`.
+- **Preprocessing:** `uv run python -m lab.bird`. Every source writes the same two files (`src/lab/linking_data.py`): `tables.jsonl`, one R1 record per candidate table or view (`id` = `<db>.<name>`, `db`, `name`, `columns` with declared types, `primary_key`, `foreign_keys`), and `questions.jsonl` (`id`, `question`, `pool` as table ids, `gold_tables`, `db`, `split`); `gold_tables` and `db` never reach a linker's input. Schema read from each SQLite file (`PRAGMA table_info`, `foreign_key_list`); gold tables parsed from `SQL` with sqlglot (SQLite dialect, CTE names left out). Pool: all 75 tables, for every question. Written 75 tables and 1 534 questions; nothing dropped. Ceiling of SRR@k from the gold size: 0.977 at k = 3, 1.000 at k = 5 and 10; gold tables 1 / 2 / 3+: 363 / 935 / 236.
+- **Splits:** tuning 10 · evaluation 1 524, drawn with `assign_splits(…, 10, seed=1)` over the ids. The pilot runs only on the 10 tuning questions.

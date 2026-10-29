@@ -1,0 +1,168 @@
+{
+  "run_id": "generative_linking_qwen3_8_27b.beaver_seed1_20261013_003118_b264dd",
+  "experiment_id": "decision-models-for-schema-linking",
+  "strategy": "generative_linking",
+  "condition": "qwen3_8_27b.beaver",
+  "seed": 1,
+  "description": "",
+  "experiment_config": {
+    "experiment_id": "decision-models-for-schema-linking",
+    "strategy": "generative_linking",
+    "description": "",
+    "condition": "qwen3_8_27b.beaver",
+    "seed": 1,
+    "factors": {
+      "model": "qwen3_8_27b",
+      "source": "beaver"
+    },
+    "phase": "main",
+    "n_tasks": 111,
+    "inputs": {
+      "questions": "data/beaver/questions.jsonl",
+      "tables": "data/beaver/tables.jsonl"
+    },
+    "prompt": {
+      "files": [
+        "configs/prompts/generative_linking.txt"
+      ],
+      "extra_instructions": null
+    },
+    "model": {
+      "id": "qwen/qwen3.8-27b",
+      "temperature": 0.0,
+      "max_output_tokens": null,
+      "params": {
+        "provider": {
+          "order": [
+            "cloudflare"
+          ],
+          "allow_fallbacks": false
+        },
+        "reasoning": {
+          "effort": "none"
+        }
+      }
+    },
+    "params": {
+      "split": "evaluation"
+    },
+    "concurrency": 8
+  },
+  "experiment_config_hash": "c2c3191c6ed6",
+  "environment": {
+    "git_sha": "6e37470233bf85181e2b69716addde9b10fdce8e",
+    "git_branch": "decision-models-for-schema-linking",
+    "git_dirty": false,
+    "python": "3.12.12",
+    "platform": "macOS-26.6.1-arm64-arm-64bit",
+    "packages": {
+      "pyyaml": "6.0.3",
+      "typer": "0.27.2",
+      "rich": "15.0.0",
+      "pydantic": "2.13.5"
+    }
+  },
+  "inputs": {
+    "questions": {
+      "path": "data/beaver/questions.jsonl",
+      "sha256": "a21fe32100ff18fdd7c29f37c66f12148c0df3f07f8ca0a95cb9f98c5e4a44b6",
+      "bytes": 325717
+    },
+    "tables": {
+      "path": "data/beaver/tables.jsonl",
+      "sha256": "5756cfdc215da10be34beebfeb0f0c3228b965990f48f2ab758463d6e649bde1",
+      "bytes": 80333
+    }
+  },
+  "pricing": {
+    "loaded_from": "configs/pricing.yaml",
+    "loaded_at": "2026-10-13T00:31:18.686356+00:00",
+    "currency": "USD",
+    "models": {
+      "cloudflare/clef": {
+        "input_per_1m_usd": 0.24,
+        "output_per_1m_usd": 0.0,
+        "cached_input_per_1m_usd": 0.0,
+        "notes": "openrouter.ai/api/v1/models/cloudflare/clef/endpoints, provider Cloudflare, 2026-10-12; input only"
+      },
+      "cloudflare/clef-flash": {
+        "input_per_1m_usd": 0.038,
+        "output_per_1m_usd": 0.0,
+        "cached_input_per_1m_usd": 0.0,
+        "notes": "openrouter.ai/api/v1/models/cloudflare/clef-flash/endpoints, provider Cloudflare, 2026-10-12; input only"
+      },
+      "cohere/rerank-4-pro": {
+        "input_per_1m_usd": 0.0,
+        "output_per_1m_usd": 0.0,
+        "cached_input_per_1m_usd": 0.0,
+        "notes": "billed per search; see the comment above"
+      },
+      "google/gemini-embedding-2": {
+        "input_per_1m_usd": 0.2,
+        "output_per_1m_usd": 0.0,
+        "cached_input_per_1m_usd": 0.0,
+        "notes": "openrouter.ai/api/v1/models/google/gemini-embedding-2/endpoints, provider Google AI Studio, 2026-10-12"
+      },
+      "jev-1.13.0": {
+        "input_per_1m_usd": 0.042,
+        "output_per_1m_usd": 0.0,
+        "cached_input_per_1m_usd": 0.0,
+        "notes": "docs.typesafe.ai/models, 2026-10-12; no cached-input price listed"
+      },
+      "openai/gpt-6-luna": {
+        "input_per_1m_usd": 0.1,
+        "output_per_1m_usd": 0.5,
+        "cached_input_per_1m_usd": 0.01,
+        "notes": "openrouter.ai/api/v1/models/openai/gpt-6-luna/endpoints, provider OpenAI, 2026-10-12; prompts of 272K+ input tokens cost 0.20 in, 0.75 out"
+      },
+      "openai/gpt-6-luna-decisions": {
+        "input_per_1m_usd": 0.1,
+        "output_per_1m_usd": 0.0,
+        "cached_input_per_1m_usd": 0.0,
+        "notes": "openrouter.ai/api/v1/models/openai/gpt-6-luna-decisions/endpoints, provider OpenAI, 2026-10-12; input only"
+      },
+      "qwen/qwen3-embedding-8b": {
+        "input_per_1m_usd": 0.01,
+        "output_per_1m_usd": 0.0,
+        "cached_input_per_1m_usd": 0.0,
+        "notes": "openrouter.ai/api/v1/models/qwen/qwen3-embedding-8b/endpoints, provider DeepInfra, 2026-10-12"
+      },
+      "qwen/qwen3-reranker-8b": {
+        "input_per_1m_usd": 0.2,
+        "output_per_1m_usd": 0.0,
+        "cached_input_per_1m_usd": 0.0,
+        "notes": "OpenRouter, provider Fireworks, 2026-10-12: billed US$ 3.62e-05 for 181 tokens; no price on its page"
+      },
+      "qwen/qwen3.5-9b": {
+        "input_per_1m_usd": 0.1,
+        "output_per_1m_usd": 0.15,
+        "cached_input_per_1m_usd": 0.1,
+        "notes": "openrouter.ai/api/v1/models/qwen/qwen3.5-9b/endpoints, provider DeepInfra bf16, 2026-10-12; no cached price listed"
+      },
+      "qwen/qwen3.8-27b": {
+        "input_per_1m_usd": 0.45,
+        "output_per_1m_usd": 3.2,
+        "cached_input_per_1m_usd": 0.05,
+        "notes": "openrouter.ai/api/v1/models/qwen/qwen3.8-27b/endpoints, provider Cloudflare, 2026-10-12"
+      }
+    },
+    "unknown_models": []
+  },
+  "extras": {},
+  "started_at": "2026-10-13T00:31:18.684373+00:00",
+  "completed_at": "2026-10-13T00:32:51.997403+00:00",
+  "status": "completed",
+  "n_tasks": 111,
+  "n_processed": 111,
+  "n_succeeded": 111,
+  "n_failed": 0,
+  "segments": [
+    {
+      "started_at": "2026-10-13T00:31:18.687901+00:00",
+      "completed_at": "2026-10-13T00:32:51.997403+00:00",
+      "status": "completed",
+      "n_processed": 111,
+      "error": null
+    }
+  ]
+}

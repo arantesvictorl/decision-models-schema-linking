@@ -1,0 +1,1 @@
+Which of the tables above are needed to write the SQL query that answers the question? Answer with only a JSON array of their ids, written exactly as listed, e.g. ["db.table"], and nothing else.

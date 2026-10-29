@@ -1,0 +1,26 @@
+# Environments
+.venv/
+__pycache__/
+.DS_Store
+
+# Benchmark data is never published (see datasets/)
+data/
+
+# Plain copies of the 17 gzipped outputs, once unpacked with `gunzip -k`
+/runs/decision_linking_clef.choice.bird_seed1_20261012_184117_4cbb7c/results.jsonl
+/runs/decision_linking_clef.noul.archer_seed1_20261012_175415_7e040e/results.jsonl
+/runs/decision_linking_clef.noul.bird_seed1_20261012_184458_a32b01/results.jsonl
+/runs/decision_linking_clef_flash.choice.bird_seed1_20261012_183406_a124f9/results.jsonl
+/runs/decision_linking_clef_flash.noul.archer_seed1_20261012_175327_00cf2c/results.jsonl
+/runs/decision_linking_clef_flash.noul.bird_seed1_20261012_184025_29be84/results.jsonl
+/runs/decision_linking_openai_decisions.choice.bird_seed1_20261012_185520_1dd52b/results.jsonl
+/runs/decision_linking_openai_decisions.noul.archer_seed1_20261012_182237_716be3/results.jsonl
+/runs/decision_linking_openai_decisions.noul.bird_seed1_20261012_185655_333359/results.jsonl
+/runs/jev_linking_jev.choice.bird_seed1_20261012_174951_4a5b40/results.jsonl
+/runs/jev_linking_jev.noul.archer_seed1_20261012_172858_09a5df/results.jsonl
+/runs/jev_linking_jev.noul.bird_seed1_20261012_175101_c0a29d/results.jsonl
+/runs/retrieval_linking_bm25.bird_seed1_20261012_223706_abc7f9/results.jsonl
+/runs/retrieval_linking_cohere_rerank_4_pro.bird_seed1_20261012_223808_e8ce32/results.jsonl
+/runs/retrieval_linking_gemini_embedding_2.bird_seed1_20261012_223903_df8863/results.jsonl
+/runs/retrieval_linking_qwen3_embedding_8b.bird_seed1_20261012_224549_23fa8c/results.jsonl
+/runs/retrieval_linking_qwen3_reranker_8b.bird_seed1_20261012_223932_5897fe/results.jsonl

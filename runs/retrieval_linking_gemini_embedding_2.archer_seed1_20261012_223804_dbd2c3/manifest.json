@@ -1,0 +1,166 @@
+{
+  "run_id": "retrieval_linking_gemini_embedding_2.archer_seed1_20261012_223804_dbd2c3",
+  "experiment_id": "decision-models-for-schema-linking",
+  "strategy": "retrieval_linking",
+  "condition": "gemini_embedding_2.archer",
+  "seed": 1,
+  "description": "",
+  "experiment_config": {
+    "experiment_id": "decision-models-for-schema-linking",
+    "strategy": "retrieval_linking",
+    "description": "",
+    "condition": "gemini_embedding_2.archer",
+    "seed": 1,
+    "factors": {
+      "linker": "gemini_embedding_2",
+      "source": "archer"
+    },
+    "phase": "main",
+    "n_tasks": 508,
+    "inputs": {
+      "questions": "data/archer/questions.jsonl",
+      "tables": "data/archer/tables.jsonl"
+    },
+    "prompt": {
+      "files": [],
+      "extra_instructions": null
+    },
+    "model": {
+      "id": "google/gemini-embedding-2",
+      "temperature": null,
+      "max_output_tokens": null,
+      "params": {
+        "provider": {
+          "order": [
+            "google-ai-studio"
+          ],
+          "allow_fallbacks": false
+        },
+        "query_template": "task: search result | query: {query}",
+        "document_template": "title: none | text: {text}"
+      }
+    },
+    "params": {
+      "split": "evaluation",
+      "method": "embedding"
+    },
+    "concurrency": 8
+  },
+  "experiment_config_hash": "14edc41e80d4",
+  "environment": {
+    "git_sha": "dfb2873cef217f3fc3c4cad83337d15e006a54db",
+    "git_branch": "decision-models-for-schema-linking",
+    "git_dirty": true,
+    "python": "3.12.12",
+    "platform": "macOS-26.6.1-arm64-arm-64bit",
+    "packages": {
+      "pyyaml": "6.0.3",
+      "typer": "0.27.2",
+      "rich": "15.0.0",
+      "pydantic": "2.13.5"
+    }
+  },
+  "inputs": {
+    "questions": {
+      "path": "data/archer/questions.jsonl",
+      "sha256": "678ce0e85af2a8bc3c975e8ab9653d124f1c772479f887a9a84802462465977a",
+      "bytes": 1011740
+    },
+    "tables": {
+      "path": "data/archer/tables.jsonl",
+      "sha256": "a2dc028954025212b7f5982817e422bd5eaf5eecba9d3bd330c54dad54ae20ba",
+      "bytes": 32344
+    }
+  },
+  "pricing": {
+    "loaded_from": "configs/pricing.yaml",
+    "loaded_at": "2026-10-12T22:38:05.026082+00:00",
+    "currency": "USD",
+    "models": {
+      "cloudflare/clef": {
+        "input_per_1m_usd": 0.24,
+        "output_per_1m_usd": 0.0,
+        "cached_input_per_1m_usd": 0.0,
+        "notes": "openrouter.ai/api/v1/models/cloudflare/clef/endpoints, provider Cloudflare, 2026-10-12; input only"
+      },
+      "cloudflare/clef-flash": {
+        "input_per_1m_usd": 0.038,
+        "output_per_1m_usd": 0.0,
+        "cached_input_per_1m_usd": 0.0,
+        "notes": "openrouter.ai/api/v1/models/cloudflare/clef-flash/endpoints, provider Cloudflare, 2026-10-12; input only"
+      },
+      "cohere/rerank-4-pro": {
+        "input_per_1m_usd": 0.0,
+        "output_per_1m_usd": 0.0,
+        "cached_input_per_1m_usd": 0.0,
+        "notes": "billed per search; see the comment above"
+      },
+      "google/gemini-embedding-2": {
+        "input_per_1m_usd": 0.2,
+        "output_per_1m_usd": 0.0,
+        "cached_input_per_1m_usd": 0.0,
+        "notes": "openrouter.ai/api/v1/models/google/gemini-embedding-2/endpoints, provider Google AI Studio, 2026-10-12"
+      },
+      "jev-1.13.0": {
+        "input_per_1m_usd": 0.042,
+        "output_per_1m_usd": 0.0,
+        "cached_input_per_1m_usd": 0.0,
+        "notes": "docs.typesafe.ai/models, 2026-10-12; no cached-input price listed"
+      },
+      "openai/gpt-6-luna": {
+        "input_per_1m_usd": 0.1,
+        "output_per_1m_usd": 0.5,
+        "cached_input_per_1m_usd": 0.01,
+        "notes": "openrouter.ai/api/v1/models/openai/gpt-6-luna/endpoints, provider OpenAI, 2026-10-12; prompts of 272K+ input tokens cost 0.20 in, 0.75 out"
+      },
+      "openai/gpt-6-luna-decisions": {
+        "input_per_1m_usd": 0.1,
+        "output_per_1m_usd": 0.0,
+        "cached_input_per_1m_usd": 0.0,
+        "notes": "openrouter.ai/api/v1/models/openai/gpt-6-luna-decisions/endpoints, provider OpenAI, 2026-10-12; input only"
+      },
+      "qwen/qwen3-embedding-8b": {
+        "input_per_1m_usd": 0.01,
+        "output_per_1m_usd": 0.0,
+        "cached_input_per_1m_usd": 0.0,
+        "notes": "openrouter.ai/api/v1/models/qwen/qwen3-embedding-8b/endpoints, provider DeepInfra, 2026-10-12"
+      },
+      "qwen/qwen3-reranker-8b": {
+        "input_per_1m_usd": 0.2,
+        "output_per_1m_usd": 0.0,
+        "cached_input_per_1m_usd": 0.0,
+        "notes": "OpenRouter, provider Fireworks, 2026-10-12: billed US$ 3.62e-05 for 181 tokens; no price on its page"
+      },
+      "qwen/qwen3.5-9b": {
+        "input_per_1m_usd": 0.1,
+        "output_per_1m_usd": 0.15,
+        "cached_input_per_1m_usd": 0.1,
+        "notes": "openrouter.ai/api/v1/models/qwen/qwen3.5-9b/endpoints, provider DeepInfra bf16, 2026-10-12; no cached price listed"
+      },
+      "qwen/qwen3.8-27b": {
+        "input_per_1m_usd": 0.45,
+        "output_per_1m_usd": 3.2,
+        "cached_input_per_1m_usd": 0.05,
+        "notes": "openrouter.ai/api/v1/models/qwen/qwen3.8-27b/endpoints, provider Cloudflare, 2026-10-12"
+      }
+    },
+    "unknown_models": []
+  },
+  "extras": {},
+  "started_at": "2026-10-12T22:38:05.024235+00:00",
+  "completed_at": "2026-10-12T22:39:03.206005+00:00",
+  "status": "completed",
+  "n_tasks": 508,
+  "n_processed": 508,
+  "n_succeeded": 508,
+  "n_failed": 0,
+  "segments": [
+    {
+      "started_at": "2026-10-12T22:38:05.030956+00:00",
+      "completed_at": "2026-10-12T22:39:03.206005+00:00",
+      "status": "completed",
+      "n_processed": 508,
+      "error": null
+    }
+  ]
+}
